@@ -3,17 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Masters track — career-platform</title>
+<title>Masters track: scholarship finder</title>
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="masters.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="wordmark" href="../index.html" style="text-decoration:none;color:inherit;">career-platform</a>
+    <a class="wordmark" href="../index.html">career-platform</a>
   </header>
-  <main class="hero">
-    <p class="kicker">Masters track</p>
-    <h1>This is where the research and scholarship modules go.</h1>
-    <p class="sub">Placeholder page — build the masters-track pages inside this /masters folder.</p>
+
+  <main class="wrap">
+    <p class="kicker">Masters track &middot; Scholarship finder</p>
+    <h1>Which scholarships can you actually go for?</h1>
+    <p class="sub">Tell us a little about yourself. For each scholarship you'll see what you meet, what you're missing, and the official source. Details were checked on <span id="checked-on"></span>.</p>
+
+    <p class="notice">This is a student-built guide, not official advice. Rules and dates change, so always confirm on the official site before you apply.</p>
+
+    <section class="step" id="step-dest">
+      <h2 class="step-title"><span class="num">1</span> Where do you want to do your masters?</h2>
+      <div class="choices" id="dest-choices" role="group" aria-label="Destination">
+        <button type="button" class="choice" data-dest="abroad" aria-pressed="false">Abroad<small>Germany, USA, UK, Australia, Canada</small></button>
+        <button type="button" class="choice" data-dest="india" aria-pressed="false">In India<small>Scholarships for studying here</small></button>
+      </div>
+    </section>
+
+    <section class="step" id="step-country" hidden>
+      <h2 class="step-title"><span class="num">2</span> Which country?</h2>
+      <div class="chips" id="country-choices" role="group" aria-label="Country"></div>
+    </section>
+
+    <section class="step" id="step-profile" hidden>
+      <h2 class="step-title"><span class="num" id="num-profile">3</span> About you</h2>
+      <form id="profile-form" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="cgpa">Your CGPA (out of 10)</label>
+            <input id="cgpa" type="number" inputmode="decimal" min="0" max="10" step="0.01" placeholder="e.g. 8.2" required>
+            <span class="error" id="cgpa-error" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="year">Where are you now?</label>
+            <select id="year">
+              <option value="3">3rd year</option>
+              <option value="4">4th / final year</option>
+              <option value="grad">Already graduated</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="work">Full-time work experience</label>
+            <select id="work">
+              <option value="0">None</option>
+              <option value="1">1 year</option>
+              <option value="2">2 years</option>
+              <option value="3">3+ years</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="field">What do you want to study?</label>
+            <select id="field">
+              <option value="tech">Engineering / CS / Data / AI</option>
+              <option value="other">Something else (policy, public health, economics, environment...)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="india-only" hidden>
+          <p class="group-label">A few more questions for scholarships in India</p>
+          <div class="grid">
+            <div class="field">
+              <label for="income">Family income per year</label>
+              <select id="income">
+                <option value="250000">Up to Rs 2.5 lakh</option>
+                <option value="450000">Rs 2.5 to 4.5 lakh</option>
+                <option value="800000" selected>Rs 4.5 to 8 lakh</option>
+                <option value="99999999">Above Rs 8 lakh</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="class12">Above the 80th percentile in your Class 12 stream?</label>
+              <select id="class12">
+                <option value="unsure">Not sure</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gate">GATE score</label>
+              <select id="gate">
+                <option value="planning">Planning to take it</option>
+                <option value="yes">I have a valid score</option>
+                <option value="no">Not taking it</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p class="fineprint">We convert CGPA to a percentage as CGPA x 9.5. Universities and funders may convert differently.</p>
+        <button type="submit" class="primary">Show my scholarships</button>
+      </form>
+    </section>
+
+    <section id="results" hidden aria-live="polite">
+      <h2 id="results-title" class="results-title"></h2>
+      <p id="results-summary" class="results-summary"></p>
+      <div id="results-list" class="cards"></div>
+      <div id="results-extra" class="extra"></div>
+    </section>
   </main>
+
+  <script src="data.js"></script>
+  <script src="finder.js"></script>
 </body>
 </html>
